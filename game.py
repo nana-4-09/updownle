@@ -10,19 +10,22 @@ print("Guess the 5 letter word (lowercase)")
 
 while Ok==False : #unlimited guesses
     guess = input(f"Guess number {guessno}: ")
-    guessno+=1
-    letters = list(guess)
-    hints=[]
-
-    if guess == WinWord:
-        print(f"You've guessed the word! It was {WinWord}!")
-        Ok=True #to stop loop
+    if len(guess) != 5:
+        print("ERROR: You have to guess a 5 letter word")
     else:
-        for i in range(5):
-            if(WinLetters[i]>letters[i]):
-                hints.append("↑")
-            elif(WinLetters[i]==letters[i]):
-                hints.append(f"{WinLetters[i]}")
-            else:
-                hints.append("↓")
-        print(" ".join(hints))
+        guessno+=1
+        letters = list(guess)
+        hints=[]
+
+        if guess == WinWord:
+            print(f"You've guessed the word! It was {WinWord}!")
+            Ok=True #to stop loop
+        else:
+            for i in range(5):
+                if(WinLetters[i]>letters[i]):
+                    hints.append("↑")
+                elif(WinLetters[i]==letters[i]):
+                    hints.append(f"{WinLetters[i]}")
+                else:
+                    hints.append("↓")
+            print(" ".join(hints))
