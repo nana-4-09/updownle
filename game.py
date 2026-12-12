@@ -14,7 +14,7 @@ while Ok==False : #unlimited guesses
     letters = list(guess)
     hints=[]
 
-    if(guess in WinWord):
+    if guess == WinWord:
         print(f"You've guessed the word! It was {WinWord}!")
         Ok=True #to stop loop
     else:
@@ -25,5 +25,4 @@ while Ok==False : #unlimited guesses
                 hints.append(f"{WinLetters[i]}")
             else:
                 hints.append("↓")
-        for i in range(5):
-            print(f"{hints[i]} ")
+        print(" ".join(hints))
