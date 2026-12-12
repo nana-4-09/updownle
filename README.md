@@ -1,1 +1,7 @@
 # updownle
+A game like Wordle but with a twist.
+
+Instead of telling you yellow or gray letters, it will tell you up or down, coresponding to the position the correct letter is in the alphabet relative to the letter you put.
+
+Unlimited guesses, as i don't know yet how difficult guessing would be.
+
