@@ -2,6 +2,7 @@ import random #used for choosing the winning word randomly
 
 CandidateWords=["funky"] #list of possible winning words
 WinWord=random.choice(CandidateWords) #choosing winning word
+WinLetters=list(WinWord) 
 Ok=False #checks whether the player won
 guessno=1 #counts guesses
 
@@ -11,9 +12,18 @@ while Ok==False : #unlimited guesses
     guess = input(f"Guess number {guessno}: ")
     guessno+=1
     letters = list(guess)
+    hints=[]
 
     if(guess in WinWord):
         print(f"You've guessed the word! It was {WinWord}!")
         Ok=True #to stop loop
     else:
-        print(letters) #if player didn't win, print the list of letters
+        for i in range(5):
+            if(WinLetters[i]>letters[i]):
+                hints.append("↑")
+            elif(WinLetters[i]==letters[i]):
+                hints.append(f"{WinLetters[i]}")
+            else:
+                hints.append("↓")
+        for i in range(5):
+            print(f"{hints[i]} ")
