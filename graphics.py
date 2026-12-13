@@ -1,4 +1,5 @@
 import pygame
+import logic
 
 TILE_W, TILE_H, GAP, ROWS = 70, 90, 8, 7
 W = 5 * (TILE_W + GAP) + GAP
@@ -30,8 +31,9 @@ while running:
 
     screen.fill("#232426")
 
-    for col in range(5):
-        pygame.draw.rect(screen, "#818384", tile(0,col), 2, border_radius=6)
+    for row in range(7):
+        for col in range(5):
+            pygame.draw.rect(screen, "#818384", tile(row,col), 2, border_radius=6)
 
     pygame.display.flip()
     clock.tick(60)
