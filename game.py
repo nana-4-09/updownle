@@ -1,12 +1,12 @@
 import random #used for choosing the winning word randomly
 
-def checkl(winl, guessl, hints):
+def checkl(winl, guessl):
     if(winl>guessl):
-        hints.append("↑")
+        return "↑"
     elif(winl==guessl):
-        hints.append(f"{winl}")
+        return winl
     else:
-        hints.append("↓")
+        return "↓"
 
 CandidateWords=["funky"] #list of possible winning words
 WinWord=random.choice(CandidateWords) #choosing winning word
@@ -30,5 +30,5 @@ while Ok==False : #unlimited guesses
             Ok=True #to stop loop
         else:
             for i in range(5):
-                checkl(WinLetters[i], letters[i], hints)
-        print(" ".join(hints))
+                hints.append(checkl(WinLetters[i], letters[i]))
+            print(" ".join(hints))
