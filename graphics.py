@@ -1,4 +1,5 @@
 import pygame
+import logic
 
 #for calculating width and height of tiles and screen
 TILE_W, TILE_H, GAP = 70, 90, 8
@@ -29,6 +30,8 @@ def draw_letter(letter, rect):
 
 running = True
 current = ""   # the letters the player has typed so far
+guesses = []   # stores past guesses
+answer = logic.choosew()
 
 while running:
     for event in pygame.event.get():
@@ -39,8 +42,10 @@ while running:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_BACKSPACE:
                 current = current[:-1]
-            elif event.key == pygame.K_RETURN:
-                pass   # submitting a guess comes in a later step
+            elif event.key == pygame.K_RETURN and len(current) == COLS:
+                guesses.append(current)
+                pair = (current, logic.buildhints(answer,current))
+                current = ""
             elif event.unicode.isalpha() and len(current) < COLS:
                 current += event.unicode.lower()
 
@@ -51,9 +56,14 @@ while running:
         for col in range(COLS):
             pygame.draw.rect(screen, "#818384", tile(row, col), 2, border_radius=6)
 
-    #drawing the typed letters in the first row
+    #drawing the letters being typed, on the row after the past guesses
     for col, letter in enumerate(current):
-        draw_letter(letter, tile(0, col))
+        draw_letter(letter, tile(len(guesses), col))
+
+    #drawing past guesses, each on its own row
+    for row, word in enumerate(guesses):
+        for col, letter in enumerate(word):
+            draw_letter(letter, tile(row, col))
 
     pygame.display.flip()
     clock.tick(60)
