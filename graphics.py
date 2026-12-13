@@ -28,12 +28,21 @@ def draw_letter(letter, rect):
     screen.blit(text, text.get_rect(center=rect.center))
 
 running = True
+current = ""   # the letters the player has typed so far
 
 while running:
-    #to close the window with x
     for event in pygame.event.get():
+        #to close the window with x
         if event.type == pygame.QUIT:
             running = False
+        #typing
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_BACKSPACE:
+                current = current[:-1]
+            elif event.key == pygame.K_RETURN:
+                pass   # submitting a guess comes in a later step
+            elif event.unicode.isalpha() and len(current) < COLS:
+                current += event.unicode.lower()
 
     screen.fill("#232426")
 
@@ -42,8 +51,9 @@ while running:
         for col in range(COLS):
             pygame.draw.rect(screen, "#818384", tile(row, col), 2, border_radius=6)
 
-    #test letter in the first tile only
-    draw_letter("a", tile(0, 0))
+    #drawing the typed letters in the first row
+    for col, letter in enumerate(current):
+        draw_letter(letter, tile(0, col))
 
     pygame.display.flip()
     clock.tick(60)
