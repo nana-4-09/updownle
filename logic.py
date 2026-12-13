@@ -11,11 +11,20 @@ def checkl(winl, guessl):
 CandidateWords=["funky"] #list of possible winning words
 
 def choosew():
-    winword = random.choice(CandidateWords)
-    winletters = list(winword)
-    return winword, winletters
+    WinWord = random.choice(CandidateWords)
+    return WinWord
 
 def isvalid(guess):
     if(len(guess)==5):
         return True
     return False
+
+def buildhints(WinWord,guess):
+    letters = list(guess)
+    WinLetters = list(WinWord)
+    hints=[]
+
+    for i in range(5):
+        hints.append(checkl(WinLetters[i], letters[i]))
+
+    return hints
