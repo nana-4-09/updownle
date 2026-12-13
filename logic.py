@@ -14,3 +14,8 @@ def choosew():
     winword = random.choice(CandidateWords)
     winletters = list(winword)
     return winword, winletters
+
+def isvalid(guess):
+    if(len(guess)==5):
+        return True
+    return False

@@ -8,7 +8,7 @@ print("Guess the 5 letter word (lowercase)")
 
 while Ok==False : #unlimited guesses
     guess = input(f"Guess number {guessno}: ")
-    if len(guess) != 5:
+    if logic.isvalid(guess)==False:
         print("ERROR: You have to guess a 5 letter word")
     else:
         guessno+=1
