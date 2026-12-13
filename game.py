@@ -1,16 +1,5 @@
-import random #used for choosing the winning word randomly
+import logic
 
-def checkl(winl, guessl):
-    if(winl>guessl):
-        return "↑"
-    elif(winl==guessl):
-        return winl
-    else:
-        return "↓"
-
-CandidateWords=["funky"] #list of possible winning words
-WinWord=random.choice(CandidateWords) #choosing winning word
-WinLetters=list(WinWord) 
 Ok=False #checks whether the player won
 guessno=1 #counts guesses
 
@@ -25,10 +14,10 @@ while Ok==False : #unlimited guesses
         letters = list(guess)
         hints = []
 
-        if guess == WinWord:
-            print(f"You've guessed the word! It was {WinWord}!")
+        if guess == logic.WinWord:
+            print(f"You've guessed the word! It was {logic.WinWord}!")
             Ok=True #to stop loop
         else:
             for i in range(5):
-                hints.append(checkl(WinLetters[i], letters[i]))
+                hints.append(logic.checkl(logic.WinLetters[i], letters[i]))
             print(" ".join(hints))
