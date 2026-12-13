@@ -14,7 +14,10 @@ def tile(row, col):
 
 # setup a window
 pygame.init()
-screen = pygame.display.set_mode((500, 500))
+TILE_W, TILE_H, GAP, ROWS = 70, 90, 8, 7
+W = 5 * (TILE_W + GAP) + GAP
+H = ROWS * (TILE_H + GAP) + GAP
+screen = pygame.display.set_mode((W, H))
 pygame.display.set_caption("Updownle")
 clock = pygame.time.Clock()
 
@@ -27,7 +30,8 @@ while running:
 
     screen.fill("#232426")
 
-    pygame.draw.rect(screen, "#818384", tile(0,0), 2, border_radius=6)
+    for col in range(5):
+        pygame.draw.rect(screen, "#818384", tile(0,col), 2, border_radius=6)
 
     pygame.display.flip()
     clock.tick(60)
