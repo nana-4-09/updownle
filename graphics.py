@@ -6,6 +6,8 @@ TILE_W, TILE_H, GAP = 70, 90, 8
 ROWS, COLS = 7, 5
 W = COLS * (TILE_W + GAP) + GAP
 H = ROWS * (TILE_H + GAP) + GAP
+GREEN = "#538d4e"
+GREY = "#3a3a3c"
 
 #for height and width of tile
 def tile(row, col):
@@ -43,8 +45,7 @@ while running:
             if event.key == pygame.K_BACKSPACE:
                 current = current[:-1]
             elif event.key == pygame.K_RETURN and len(current) == COLS:
-                guesses.append(current)
-                pair = (current, logic.buildhints(answer,current))
+                guesses.append((current, logic.buildhints(answer, current)))
                 current = ""
             elif event.unicode.isalpha() and len(current) < COLS:
                 current += event.unicode.lower()
@@ -61,8 +62,10 @@ while running:
         draw_letter(letter, tile(len(guesses), col))
 
     #drawing past guesses, each on its own row
-    for row, word in enumerate(guesses):
-        for col, letter in enumerate(word):
+    for row, (word, hints) in enumerate(guesses):
+        for col, (letter, hint) in enumerate(zip(word, hints)):
+            if hint.isalpha():
+                pygame.draw.rect(screen, GREEN, tile(row, col), border_radius=6)
             draw_letter(letter, tile(row, col))
 
     pygame.display.flip()
