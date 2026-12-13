@@ -2,6 +2,7 @@ import logic
 
 Ok=False #checks whether the player won
 guessno=1 #counts guesses
+WinWord, WinLetters = logic.choosew()
 
 print("Guess the 5 letter word (lowercase)") 
 
@@ -14,10 +15,10 @@ while Ok==False : #unlimited guesses
         letters = list(guess)
         hints = []
 
-        if guess == logic.WinWord:
-            print(f"You've guessed the word! It was {logic.WinWord}!")
+        if guess == WinWord:
+            print(f"You've guessed the word! It was {WinWord}!")
             Ok=True #to stop loop
         else:
             for i in range(5):
-                hints.append(logic.checkl(logic.WinLetters[i], letters[i]))
+                hints.append(logic.checkl(WinLetters[i], letters[i]))
             print(" ".join(hints))

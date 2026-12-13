@@ -9,5 +9,8 @@ def checkl(winl, guessl):
         return "↓"
 
 CandidateWords=["funky"] #list of possible winning words
-WinWord=random.choice(CandidateWords) #choosing winning word
-WinLetters=list(WinWord) 
+
+def choosew():
+    winword = random.choice(CandidateWords)
+    winletters = list(winword)
+    return winword, winletters
