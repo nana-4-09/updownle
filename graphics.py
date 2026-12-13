@@ -35,6 +35,10 @@ current = ""   # the letters the player has typed so far
 guesses = []   # stores past guesses
 answer = logic.choosew()
 
+def arrowup():
+    up=pygame.draw.polygon(screen, "white", 3)
+
+
 while running:
     for event in pygame.event.get():
         #to close the window with x
@@ -51,6 +55,8 @@ while running:
                 current += event.unicode.lower()
 
     screen.fill("#232426")
+
+    arrowup()
 
     #drawing the grid
     for row in range(ROWS):
