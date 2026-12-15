@@ -35,8 +35,8 @@ current = ""   # the letters the player has typed so far
 guesses = []   # stores past guesses
 answer = logic.choosew()
 
-def arrowup():
-    up=pygame.draw.polygon(screen, "white", 3)
+def arrowup(rect):
+    up=pygame.draw.polygon(screen, "white", [(rect.centerx, rect.top + 6), (rect.centerx - 8, rect.top + 18),  (rect.centerx + 8, rect.top + 18)])
 
 
 while running:
@@ -56,8 +56,6 @@ while running:
 
     screen.fill("#232426")
 
-    arrowup()
-
     #drawing the grid
     for row in range(ROWS):
         for col in range(COLS):
@@ -72,6 +70,8 @@ while running:
         for col, (letter, hint) in enumerate(zip(word, hints)):
             if hint.isalpha():
                 pygame.draw.rect(screen, GREEN, tile(row, col), border_radius=6)
+            elif hint == "↑":
+                arrowup(tile(row,col))
             draw_letter(letter, tile(row, col))
 
     pygame.display.flip()
