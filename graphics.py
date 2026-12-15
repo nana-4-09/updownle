@@ -38,6 +38,8 @@ answer = logic.choosew()
 def arrowup(rect):
     up=pygame.draw.polygon(screen, "white", [(rect.centerx, rect.top + 6), (rect.centerx - 8, rect.top + 18),  (rect.centerx + 8, rect.top + 18)])
 
+def arrowdown(rect):
+    down=pygame.draw.polygon(screen, "White", [(rect.centerx, rect.top + 77), (rect.centerx - 8, rect.top + 65),  (rect.centerx + 8, rect.top + 65)])
 
 while running:
     for event in pygame.event.get():
@@ -72,6 +74,8 @@ while running:
                 pygame.draw.rect(screen, GREEN, tile(row, col), border_radius=6)
             elif hint == "↑":
                 arrowup(tile(row,col))
+            elif hint == "↓":
+                arrowdown(tile(row,col))
             draw_letter(letter, tile(row, col))
 
     pygame.display.flip()
