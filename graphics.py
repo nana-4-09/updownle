@@ -42,7 +42,7 @@ def arrowup(rect):
     up=pygame.draw.polygon(screen, "white", [(rect.centerx, rect.top + 6), (rect.centerx - 8, rect.top + 18),  (rect.centerx + 8, rect.top + 18)])
 
 def arrowdown(rect):
-    down=pygame.draw.polygon(screen, "White", [(rect.centerx, rect.top + 77), (rect.centerx - 8, rect.top + 65),  (rect.centerx + 8, rect.top + 65)])
+    down=pygame.draw.polygon(screen, "white", [(rect.centerx, rect.top + 77), (rect.centerx - 8, rect.top + 65),  (rect.centerx + 8, rect.top + 65)])
 
 while running:
     
