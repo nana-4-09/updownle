@@ -55,17 +55,21 @@ while running:
             if event.key == pygame.K_BACKSPACE and won == False:
                 current = current[:-1]
             elif event.key == pygame.K_RETURN:
-                if won == False and len(current) == COLS:
-                    guesses.append((current, logic.buildhints(answer, current)))
-                    if answer == current:
-                        won = True
-                    current = ""
-                else:
+                if won == True:
                     guesses=[]
                     won = False
                     current = ""
                     answer = logic.choosew()
-            elif event.unicode.isalpha() and len(current) < COLS and won == False:
+                elif won == False and len(guesses) == ROWS:
+                    guesses=[]
+                    current = ""
+                    answer = logic.choosew()
+                elif won == False and len(current) == COLS:
+                    guesses.append((current, logic.buildhints(answer, current)))
+                    if answer == current:
+                        won = True
+                    current = ""            
+            elif event.unicode.isalpha() and len(current) < COLS and won == False and len(guesses) < ROWS:
                 current += event.unicode.lower()
 
     screen.fill("#232426")
@@ -96,6 +100,11 @@ while running:
         winmessage = small_font.render(f"You've guessed the word! It was {answer}!", True, "white")
         restartmessage = small_font.render("Press enter to restart.", True, "white")
         screen.blit(winmessage, winmessage.get_rect(center=(W // 2, H - 50)))
+        screen.blit(restartmessage, restartmessage.get_rect(center=(W // 2, H - 20)))
+    elif len(guesses) == ROWS:
+        losemessage = small_font.render(f"You've lost! The word was {answer}!", True, "white")
+        restartmessage = small_font.render("Press enter to restart.", True, "white")
+        screen.blit(losemessage, losemessage.get_rect(center=(W // 2, H - 50)))
         screen.blit(restartmessage, restartmessage.get_rect(center=(W // 2, H - 20)))
 
     pygame.display.flip()

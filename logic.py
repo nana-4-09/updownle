@@ -11,7 +11,7 @@ def checkl(winl, guessl):
 CandidateWords=["funky"] #list of possible winning words
 
 def choosew():
-    WinWord = random.choice(CandidateWords)
+    WinWord = random.choice(CandidateWords).strip().lower()
     return WinWord
 
 def isvalid(guess):
